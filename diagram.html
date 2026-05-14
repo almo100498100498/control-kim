@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>업무 프로세스 - 김비서</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --card-border: rgba(255, 255, 255, 0.3);
+            --text-primary: #1a1a2e;
+            --text-secondary: #4a4a6a;
+            --accent: #667eea;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.05);
+        }
+
+        body.dark-mode {
+            --bg-primary: linear-gradient(135deg, #0f0f23 0%, #1a1a3f 100%);
+            --card-bg: rgba(255, 255, 255, 0.08);
+            --card-border: rgba(255, 255, 255, 0.15);
+            --text-primary: #e0e0e0;
+            --text-secondary: #b0b0d0;
+            --accent: #7c8ff5;
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        html, body { height: 100%; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Segoe UI', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: var(--bg-primary);
+            z-index: -1;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 10px 14px;
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+        }
+        .theme-toggle:hover { transform: scale(1.1); }
+
+        header {
+            padding: 20px 40px;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-title {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent) 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .back-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        .back-link:hover { opacity: 0.8; }
+
+        /* 탭 내비게이션 */
+        .tab-nav {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 0 40px;
+            display: flex;
+            gap: 4px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .tab-nav::-webkit-scrollbar { display: none; }
+        .tab-link {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 14px 20px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-bottom: 3px solid transparent;
+            transition: all 0.25s ease;
+            white-space: nowrap;
+        }
+        .tab-link:hover {
+            color: var(--accent);
+            background: rgba(102, 126, 234, 0.06);
+            border-radius: 8px 8px 0 0;
+        }
+        .tab-link.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+            background: rgba(102, 126, 234, 0.08);
+            border-radius: 8px 8px 0 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .diagram-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: var(--shadow-sm);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .diagram-card h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .diagram-card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        .svg-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .svg-wrapper img {
+            width: 100%;
+            max-width: 800px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 15px 20px; }
+            .header-title { font-size: 20px; }
+            .tab-nav { padding: 0 15px; }
+            .tab-link { padding: 12px 14px; font-size: 13px; }
+            .diagram-card { padding: 24px 16px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="theme-toggle" id="themeToggle" title="다크 모드 토글">🌙</div>
+
+    <header>
+        <h1 class="header-title">🔄 업무 프로세스</h1>
+        <a href="dashboard.html" class="back-link">← 대시보드로</a>
+    </header>
+
+    <nav class="tab-nav">
+        <a href="dashboard.html" class="tab-link">📊 대시보드</a>
+        <a href="meeting-result.html" class="tab-link">📋 회의록</a>
+        <a href="chart.html" class="tab-link">💰 매출 현황</a>
+        <a href="diagram.html" class="tab-link active">🔄 업무 프로세스</a>
+        <a href="report.html" class="tab-link">🔍 사이트 분석</a>
+    </nav>
+
+    <div class="container">
+        <div class="diagram-card">
+            <h2>콘텐츠 제작 워크플로우</h2>
+            <p>기획부터 분석까지 5단계 업무 프로세스</p>
+            <div class="svg-wrapper">
+                <img src="diagram.svg" alt="업무 프로세스 다이어그램">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeToggle.textContent = '☀️';
+        }
+        themeToggle.addEventListener('click', () => {
+            const isDarkMode = document.body.classList.toggle('dark-mode');
+            themeToggle.textContent = isDarkMode ? '☀️' : '🌙';
+            localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+        });
+    </script>
+</body>
+</html>

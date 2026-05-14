@@ -1,0 +1,63 @@
+<svg viewBox="0 0 800 200" width="800" height="200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .stage-box {
+        font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        text-anchor: middle;
+        dominant-baseline: middle;
+      }
+      .stage-text {
+        fill: #333;
+      }
+      .arrow-line {
+        stroke: #667eea;
+        stroke-width: 2;
+        fill: none;
+      }
+      .arrow-head {
+        fill: #667eea;
+      }
+    </style>
+  </defs>
+
+  <!-- 배경 -->
+  <rect width="800" height="200" fill="transparent"/>
+
+  <!-- 1단계: 기획 -->
+  <rect x="20" y="50" width="120" height="100" rx="15" ry="15" fill="#FFB3BA" stroke="#E8949F" stroke-width="2"/>
+  <text x="80" y="105" class="stage-box stage-text">기획</text>
+
+  <!-- 화살표 1 -->
+  <line x1="140" y1="100" x2="170" y2="100" class="arrow-line"/>
+  <polygon points="175,100 170,97 170,103" class="arrow-head"/>
+
+  <!-- 2단계: 제작 -->
+  <rect x="180" y="50" width="120" height="100" rx="15" ry="15" fill="#FFDFBA" stroke="#E8C7A8" stroke-width="2"/>
+  <text x="240" y="105" class="stage-box stage-text">제작</text>
+
+  <!-- 화살표 2 -->
+  <line x1="300" y1="100" x2="330" y2="100" class="arrow-line"/>
+  <polygon points="335,100 330,97 330,103" class="arrow-head"/>
+
+  <!-- 3단계: 검토 -->
+  <rect x="340" y="50" width="120" height="100" rx="15" ry="15" fill="#FFFFBA" stroke="#E8E8A0" stroke-width="2"/>
+  <text x="400" y="105" class="stage-box stage-text">검토</text>
+
+  <!-- 화살표 3 -->
+  <line x1="460" y1="100" x2="490" y2="100" class="arrow-line"/>
+  <polygon points="495,100 490,97 490,103" class="arrow-head"/>
+
+  <!-- 4단계: 배포 -->
+  <rect x="500" y="50" width="120" height="100" rx="15" ry="15" fill="#BAE1FF" stroke="#A8CDE8" stroke-width="2"/>
+  <text x="560" y="105" class="stage-box stage-text">배포</text>
+
+  <!-- 화살표 4 -->
+  <line x1="620" y1="100" x2="650" y2="100" class="arrow-line"/>
+  <polygon points="655,100 650,97 650,103" class="arrow-head"/>
+
+  <!-- 5단계: 분석 -->
+  <rect x="660" y="50" width="120" height="100" rx="15" ry="15" fill="#D4F1D4" stroke="#BCDABC" stroke-width="2"/>
+  <text x="720" y="105" class="stage-box stage-text">분석</text>
+</svg>
